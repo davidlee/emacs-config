@@ -5,10 +5,10 @@ id = 6
 slug = "extract-umbriel-modules-as-a-standalone-package"
 title = "Extract umbriel modules as a standalone package"
 kind = "idea"
-status = "open"
-resolution = ""                 # seeded empty so `backlog edit` sets it in place
+status = "resolved"
+resolution = "done"
 created = "2026-11-10"
-updated = "2026-11-10"
+updated = "2026-11-11"
 tags = []
 
 # outbound-only. Cross-kind structural edges (e.g. references with a role
