@@ -92,3 +92,39 @@ subprocesses bind `byte-compile-current-file`, so `just check` writes no
 ### Governance/spec (REV)
 - None. No ADR, policy, standard or spec governs this slice (POL-001 checked,
   not applicable). DEC-024 was already updated in 79e5086.
+
+## Reconciliation Outcome
+
+User agreed to all six edits on 2026-11-11 ("yeah").
+
+### Direct edits applied
+- design.md sec-1 diagram: runner shown as `dev/*-test-runner.el` (F-2).
+- design.md sec-2: 16 faces (F-2).
+- design.md sec-4: `umbriel-focus-frame` dropped from the binds diagram. The
+  keymap bullet now gives current line refs and says `C-c u f` was dropped
+  (79e5086, DEC-024) (F-1, F-2).
+- design.md sec-5: new tests are the smoke and soft-load tests. This
+  **corrects the brief**: dl-checkout's 5 tests are already in the PHASE-02
+  baseline (600), so 240 + 362 = 600 + 2 (F-2).
+- design.md sec-7: push waits on the user per DEC-038 (F-2). The DEC-033
+  citations at sec-2's heading and sec-6 stay (repo choice, no Nix input).
+- Selector registry: `doctrine slice selector rm SL-018
+  test/dl-umbriel-keys-test.el`. Conformance now shows 0 undelivered (F-3).
+- Already done during audit, as an escalation the user chose: plan.toml
+  PHASE-03 VT-1 waived with a reason, VT-4 appended (F-1).
+
+### REVs completed
+- None. The brief had no governance/spec items.
+
+### Withdrawn / tolerated / follow-up
+- F-4 aligned; F-5 tolerated (user commits in the compositor config and
+  SATAN repos); F-6 follow-up under CHR-008.
+
+### Caution
+`doctrine design show SL-018` reports design.md as "behind its run
+(revision 31)" because design.md now carries hand edits made after the lock:
+the seat's DEC-038 rewrite, plus this pass. Do **not** run `doctrine design
+materialise SL-018`; it would overwrite them. design.md is the reconciled
+truth.
+
+Reconcile pass complete; handoff to /close.

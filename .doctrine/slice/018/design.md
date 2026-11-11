@@ -11,7 +11,7 @@ before                               after
 ~/.config/emacs                      ~/dev/umbriel.el            ~/.config/emacs
   desktop/dl-umbriel*.el  ──move──▶    umbriel/umbriel*.el      desktop/dl-umbriel.el (integration)
   test/dl-umbriel*-test.el ─move──▶    umbriel/test/*.el        test/dl-umbriel-keys-test.el
-  keys/, ui/dl-faces.el,               dev/umbriel-test.el      keys/, ui/dl-faces.el,
+  keys/, ui/dl-faces.el,               dev/*-test-runner.el     keys/, ui/dl-faces.el,
   custom-vars.el                       justfile, flake.nix      custom-vars.el (renamed refs)
 ```
 
@@ -42,7 +42,7 @@ handling.
   `~/dev/satan/satan/satan.el:3`. Also `Version: 0.1.0`,
   `Package-Requires: ((emacs "30.1") (magit-section "4.0"))`, `Keywords`,
   `URL`. The other files get standard headers.
-- **`defgroup umbriel`** goes in `umbriel-buffer.el`, beside the 17 faces
+- **`defgroup umbriel`** goes in `umbriel-buffer.el`, beside the 16 faces
   (`:group 'umbriel`). Not in `umbriel.el`: model and columns stay
   client-free, as asserted by `model-test.el:629-652`.
 - **Runner** `dev/umbriel-test-runner.el` (feature `umbriel-test-runner`): a
@@ -108,7 +108,7 @@ init.el ──require──▶ desktop/dl-umbriel.el ──use-package──▶ 
                          │                                     (~/dev/umbriel.el/umbriel)
                          └─calls─▶ core/dl-checkout.el  dl-checkout-compile-stale
 ai/dl-satan.el ──calls──▶ core/dl-checkout.el
-keys/dl-keymap.el ─binds─▶ umbriel, umbriel-switch-workspace, umbriel-set-active-layout, umbriel-focus-frame
+keys/dl-keymap.el ─binds─▶ umbriel, umbriel-switch-workspace, umbriel-set-active-layout
 ui/dl-faces.el ─shades─▶ umbriel-buffer-{active-workspace[-window],workspace-name,layout}
 ```
 
@@ -143,9 +143,12 @@ ui/dl-faces.el ─shades─▶ umbriel-buffer-{active-workspace[-window],workspa
   init. That is the one new behaviour: today the client ships inside the
   config.
 - **`init.el:32-33`**: the two requires become `(require 'dl-umbriel)`.
-- **`keys/dl-keymap.el`**: declare-functions at :198-201 point at the
-  `umbriel-buffer` and `umbriel-focus` files with the new names. The binds use the new names. The comment at :627 names the package; binds at :629-632.
-  `my-umbriel-map` is unchanged.
+- **`keys/dl-keymap.el`**: declare-functions at :198-200 point at
+  `umbriel-buffer` with the new names. The binds use the new names. The
+  comment at :626 names the package; binds at :628-630.
+  `my-umbriel-map` is unchanged. `C-c u f` (`umbriel-focus-frame`) was
+  dropped after the live check (79e5086, DEC-024): a frame that runs a key
+  already has focus. The command stays on `server-switch-hook` and `M-x`.
 - **`keys/dl-meow-map.el:279`**: unchanged (it binds `my-umbriel-map`).
 - **`ui/dl-faces.el:344-380`**: face symbols renamed to `umbriel-buffer-*`.
   There is no `with-eval-after-load` here: the shading runs at load and on
@@ -169,7 +172,7 @@ The config's `just check` runs config suites only. The package suites run
 from `~/dev/umbriel.el` with `just check`. **Count check.** Take the baseline from the
 config's `just check` summary at the end of P2 (today 595 `ert-deftest`, 245 of
 them umbriel). After P3: package total + config total = baseline + new tests
-(dl-checkout, the smoke test). Skipped tests are reported separately.
+(the keys suite's smoke and soft-load tests; dl-checkout's are already in the P2 baseline). Skipped tests are reported separately.
 
 <!-- doctrine:section sec-6 -->
 ## Code impact
@@ -219,7 +222,7 @@ P4 docs + records docs move, AGENTS.md, CHANGELOG, backlog bodies, memories,
   the rename hunks (`git apply --cached` of a filtered diff, per SL-012
   notes:261-263) and leave the user's hunks unstaged. Never revert them,
   and never use `git stash` or `git checkout` (global rule).
-- Commits in the new repo stay local. Pushing waits on the user (DEC-033).
+- Commits in the new repo stay local. Pushing waits on the user (DEC-038).
 
 <!-- doctrine:section sec-8 -->
 ## Verification

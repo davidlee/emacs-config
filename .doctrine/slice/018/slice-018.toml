@@ -55,10 +55,6 @@ selector = "docs/emacs/umbriel.md"
 intent = "design-target"
 
 [[selector]]
-selector = "test/dl-umbriel-keys-test.el"
-intent = "design-target"
-
-[[selector]]
 selector = "core/dl-checkout.el"
 intent = "design-target"
 
