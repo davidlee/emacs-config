@@ -2,6 +2,20 @@
 
 Notable changes to this Emacs config. Loosely dated; not versioned.
 
+## 2026-11-11 — Janet support
+
+New `lang/dl-janet.el`, following sogaiu's Janet tooling guide: `janet-ts-mode` for
+`.janet` / `.jdn` (tree-sitter grammar `tree-sitter-janet-simple`, added in
+`~/flakes/emacs/emacs.nix`); the `ajrepl` stdio REPL, on in every Janet buffer (`M-x ajrepl`,
+then `C-c C-z` switch, `C-x C-e` last sexp, `C-M-x` top level, `C-c C-r` region, `C-c C-b`
+buffer); `my/janet-connect-netrepl`, which connects `ajsc` to a running spork netrepl
+(default `localhost:9365`) and moves the buffer's keys from ajrepl to ajsc; `flycheck-janet`
+diagnostics through Flymake; and apheleia formatting on save with spork's `janet-format`.
+`janet`, `janet-format` and `JANET_PATH` come from the project's devshell through envrc;
+the ajrepl REPL buffer inherits them. Hosts without the grammar (Guix) skip it all. The
+packages are `:vc` clones tracking upstream head (`:rev :newest`): sogaiu doesn't bump
+`Version:`, so the "last release" is stale. Run `just home-switch` for the grammar.
+
 ## 2026-11-11 — `C-c u f` unbound
 
 `C-c u f` / `SPC u f` (`umbriel-focus-frame`) is no longer bound: a frame that runs a key

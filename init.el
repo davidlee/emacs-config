@@ -96,6 +96,7 @@
 (require 'dl-typst)
 (require 'dl-nushell)
 (require 'dl-zig)
+(require 'dl-janet)
 
 ;; term/
 (require 'dl-term)
