@@ -43,7 +43,7 @@
       (primary-container "#535427")
       (secondary "#fabd2f")
       (secondary-container "#67542a")
-      (shadow "#282828")
+      (shadow "#000000")
       (surface "#282828")
       (surface-container "#3c3836")
       (surface-container-high "#474240")

@@ -80,6 +80,7 @@
 (require 'dl-denote-templates)
 (require 'dl-denote-blog)
 (require 'dl-denote-journal)
+(require 'dl-timeblock)
 (require 'dl-denote-promote)
 (require 'dl-org-ql)
 (require 'dl-review)
@@ -97,6 +98,7 @@
 (require 'dl-nushell)
 (require 'dl-zig)
 (require 'dl-janet)
+(require 'dl-common-lisp)
 
 ;; term/
 (require 'dl-term)

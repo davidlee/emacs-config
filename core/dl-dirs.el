@@ -33,7 +33,7 @@
 
 (defconst dl-dirs-checkouts
   '("checkout" "elpa/org-timeblock" "~/dev/satan/satan"
-    "~/dev/umbriel.el/umbriel")
+    "~/dev/umbriel.el")
   "Installed checkout Lisp directories, under `user-emacs-directory'.")
 
 (defconst dl-dirs-tests '("test")

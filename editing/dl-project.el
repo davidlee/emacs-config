@@ -51,7 +51,7 @@ rebinding of `otpp-override-mode'."
 (defun dl-project--own-layout (root)
   "Record that this session owns ROOT's saved layout."
   (cl-pushnew (project-x--project-root-key root) dl-project--owned-layouts
-    :test #'equal))
+              :test #'equal))
 
 (defun dl-project--note-restore (restore dir)
   "Call RESTORE on DIR; when it restores a layout, own it."
@@ -62,7 +62,7 @@ rebinding of `otpp-override-mode'."
 (defun dl-project--save-layout (root)
   "Save the frame's layout as ROOT's, unless it would lose an unrestored one."
   (when (or (member (project-x--project-root-key root) dl-project--owned-layouts)
-          (not (project-x--session-has-window-state-p root)))
+            (not (project-x--session-has-window-state-p root)))
     (let ((default-directory root)
           (inhibit-message t)
           (message-log-max nil))
@@ -98,7 +98,7 @@ same roots, so one place defines them."
   :after project
   :custom
   ;; `find-file' on another project's file switches to (or opens) its tab.
-  (otpp-find-file-integration t)
+  ;; (otpp-find-file-integration t)
   :config
   ;; Enable `otpp-mode` globally
   (otpp-mode 1)

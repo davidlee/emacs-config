@@ -37,6 +37,10 @@
   (read-buffer-completion-ignore-case t)
   (completion-ignore-case t)
   (confirm-kill-processes nil)
+  ;; One person, one keyboard: a prompt open in one daemon frame (tty or
+  ;; GUI) must not lock input to frames on other terminals ("Frame is
+  ;; locked").  See (emacs) Multiple Displays.
+  (multiple-terminals-merge-keyboards t)
   ;; M-& / dired &: a busy command gets a sibling buffer, no prompt;
   ;; the output buffer appears only once there is output.
   (async-shell-command-buffer 'new-buffer)

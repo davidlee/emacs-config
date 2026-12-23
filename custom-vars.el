@@ -5,7 +5,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("f60c23f2a3bcd3ac79c5ff8435395cf5dbb8117d88db0ec54b6578e08a7c85cd"
+   '("b6dbc7d44b4f6d4f6d1ae6d340053ed398dea44a4725841979b0a5542cdd0481"
+     "f60c23f2a3bcd3ac79c5ff8435395cf5dbb8117d88db0ec54b6578e08a7c85cd"
      "de8106f57663c5966684ec4dd4e57028491fd27d8a382d386a58814cf5a3cf66"
      "e7e15acc1ebe548c76270deb1b03110968acbea74c3046bf1c79d6501c7e7807"
      "f9575ecd8da2a02c114e427f2ebb49ffee94285c5963f33a0abf357c5a33a1d9"
@@ -78,14 +79,14 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(umbriel-buffer-active-workspace ((t :inherit magit-section-heading :background "#147a13e012ac" :extend t)))
- '(umbriel-buffer-active-workspace-window ((t :background "#1b4e1a8018e5" :extend t)))
- '(umbriel-buffer-layout ((t :background "#40d140d13cc4")))
- '(umbriel-buffer-workspace-name ((t :inherit default :background "#364552289a09")))
  '(fringe ((t :background "#22211f")))
  '(line-number ((t :family "ZedMono NF" :height 1.0 :weight regular)))
  '(line-number-current-line ((t :inherit line-number :family "ZedMono NF" :height 1.0 :weight regular)))
  '(org-timeblock-hours-line ((t nil)))
+ '(umbriel-buffer-active-workspace ((t :inherit magit-section-heading :background "#147a13e012ac" :extend t)))
+ '(umbriel-buffer-active-workspace-window ((t :background "#1b4e1a8018e5" :extend t)))
+ '(umbriel-buffer-layout ((t :background "#40d140d13cc4")))
+ '(umbriel-buffer-workspace-name ((t :inherit default :background "#364552289a09")))
  '(window-divider ((t :foreground "#2b7a2a3327a4")))
  '(window-divider-first-pixel ((t :foreground "#2b7a2a3327a4")))
  '(window-divider-last-pixel ((t :foreground "#2b7a2a3327a4"))))

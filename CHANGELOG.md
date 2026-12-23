@@ -2,6 +2,23 @@
 
 Notable changes to this Emacs config. Loosely dated; not versioned.
 
+## 2026-12-23 — Journal timeblocks
+
+`C-c n t` / `SPC n t` (`my/timeblock-add`) captures a block under today's
+personal journal's `Plan / timeblock`. Enter `30m Topic`, `2h Topic`, or
+`17:30 30m Topic`. `my/timeblock-resize`, `my/timeblock-move`,
+`my/timeblock-toggle-pinned`, and `my/timeblock-check` edit or validate blocks.
+The saved daily journal is exported as JSON to `~/.cache/emacs/timeblocks.json`
+(or the corresponding XDG cache directory) for desktop consumers.
+
+## 2026-12-03 — Common Lisp: SLY
+
+New `lang/dl-common-lisp.el`: SLY (`sly` in `~/flakes/emacs/emacs.nix`) with
+`inferior-lisp-program` set to `sbcl`. `M-x sly` starts SBCL and its REPL; `M-x sly-connect`
+attaches to a running slynk. `sbcl` and `CL_SOURCE_REGISTRY` come from the project's
+devshell through envrc, and `sly` passes that env to SBCL, so start it from a buffer inside
+the project. `puni-mode` is on in `lisp-mode`.
+
 ## 2026-11-11 — Janet support
 
 New `lang/dl-janet.el`, following sogaiu's Janet tooling guide: `janet-ts-mode` for

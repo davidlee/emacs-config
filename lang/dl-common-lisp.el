@@ -16,6 +16,7 @@
 ;;; Code:
 
 (declare-function envrc-propagate-environment "envrc")
+(declare-function sly-load-file "sly")
 
 (use-package sly
   :defer t                              ; autoloads claim lisp-mode
@@ -25,6 +26,15 @@
   (advice-add 'sly :around #'envrc-propagate-environment))
 
 (add-hook 'lisp-mode-hook #'puni-mode)
+
+(defun dl-orrery-load ()
+  "Start orrery, or re-apply its config, in the connected Lisp.
+Also show the config file, unless a buffer already visits it."
+  (interactive)
+  (let ((file (expand-file-name "~/.config/orrery/init.lisp")))
+    (unless (get-file-buffer file)
+      (display-buffer (find-file-noselect file)))
+    (sly-load-file file)))
 
 (provide 'dl-common-lisp)
 ;;; dl-common-lisp.el ends here

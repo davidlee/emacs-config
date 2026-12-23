@@ -10,12 +10,15 @@
 
 (require 'dl-checkout)
 
+(declare-function umbriel-focus-mode "umbriel-focus")
+
 (if (not (locate-library "umbriel-buffer"))
     (display-warning 'dl-umbriel
                      "umbriel checkout not on load-path (~/dev/umbriel.el); skipped")
   (dl-checkout-compile-stale "umbriel.el")
   (use-package umbriel-buffer :ensure nil :demand t)
-  (use-package umbriel-focus :ensure nil :demand t))
+  (use-package umbriel-focus :ensure nil :demand t
+    :config (umbriel-focus-mode 1)))
 
 (provide 'dl-umbriel)
 ;;; dl-umbriel.el ends here

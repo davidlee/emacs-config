@@ -31,34 +31,41 @@
   :hook
 
   (((python-ts-mode
-      js-ts-mode
-      typescript-ts-mode
-      tsx-ts-mode
-      rust-ts-mode
-      nix-mode
-      go-ts-mode
-      ruby-ts-mode
-      zig-ts-mode
-      zig-mode
-      elixir-ts-mode
-      lua-ts-mode
-      terraform-mode) . eglot-ensure))
+     js-ts-mode
+     typescript-ts-mode
+     tsx-ts-mode
+     rust-ts-mode
+     nix-mode
+     go-ts-mode
+     ruby-ts-mode
+     zig-ts-mode
+     zig-mode
+     elixir-ts-mode
+     lua-ts-mode
+     terraform-mode) . eglot-ensure))
 
   ;; Beside the diagnostics keys (`C-c d', keys/dl-keymap.el): most
   ;; code actions fix a diagnostic.
   :bind (:map eglot-mode-map
-          ("C-c d a" . eglot-code-actions))
+              ("C-c d a" . eglot-code-actions))
 
   :custom
   (eglot-send-changes-idle-time 0.2)
   (eglot-extend-to-xref t)
   :config
   (fset #'jsonrpc--log-event #'ignore)  ; massive perf boost---don't log every event
+  (add-to-list 'eglot-server-programs '(roc-ts-mode . ("roc" "experimental-lsp")))
   (add-hook 'eglot-managed-mode-hook #'my/eglot-on-save-setup))
 
 
 (use-package consult-eglot
   :after (consult eglot))
+
+;; roc LSP
+;;(with-eval-after-load 'eglot
+;;  (add-to-list 'eglot-server-programs
+;;              '(roc-ts-mode . ("roc" "experimental-lsp"))))
+
 
 (provide 'dl-eglot)
 ;;; dl-eglot.el ends here
