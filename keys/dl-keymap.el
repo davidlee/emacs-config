@@ -136,6 +136,8 @@
 (declare-function my/org-ql-search-notes                "dl-org-ql")
 (declare-function my/previous-user-buffer               "dl-buffer-management")
 (declare-function my/project-find-file-here             "dl-project")
+(declare-function project-x-window-state-load          "project-x")
+(declare-function project-x-window-state-save          "project-x")
 (declare-function my/review-inbox                       "dl-review")
 (declare-function my/review-intake                      "dl-review")
 (declare-function my/review-journal-open                "dl-review")
@@ -360,11 +362,13 @@ Warns when KEY already has a binding in MAP that differs from CMD."
 (my/bind my-project-map "e" #'project-eshell                  "eshell")
 (my/bind my-project-map "f" #'project-find-file               "find file")
 (my/bind my-project-map "g" #'project-find-regexp             "grep (xref)")
+(my/bind my-project-map "j" #'project-x-window-state-load     "restore layout")
 (my/bind my-project-map "k" #'project-kill-buffers            "kill buffers")
 (my/bind my-project-map "p" #'project-switch-project          "switch project")
 (my/bind my-project-map "r" #'project-query-replace-regexp    "query-replace")
 (my/bind my-project-map "s" #'project-shell                   "shell")
 (my/bind my-project-map "v" #'project-vc-dir                  "vc-dir")
+(my/bind my-project-map "w" #'project-x-window-state-save     "save layout")
 
 ;; Search map — scope ladder.  Lowercase narrows, uppercase widens.
 ;; Helpers `my/consult-line-symbol-at-point' /

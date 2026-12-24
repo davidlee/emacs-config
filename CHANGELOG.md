@@ -2,6 +2,23 @@
 
 Notable changes to this Emacs config. Loosely dated; not versioned.
 
+## 2026-12-24 — Orrery desktop adapter
+
+Load the local orrery.el checkout when available. Run M-x orrery-refresh
+to populate desktop commands, M-x orrery-pair to identify a frame and
+M-x orrery-act to visit, show or bring a target.
+
+## 2026-12-23 — Manual tabs and project layouts
+
+OTPP and its project-tab overrides are disabled (`dl-project-use-otpp` in
+`editing/dl-project.el`). Tabs are ordinary `tab-bar` layouts and project
+commands use the current buffer's project. Project-x's automatic tab-layout
+saves are disabled with OTPP; explicit save (`C-c p w` / `SPC p w`) and
+restore (`C-c p j` / `SPC p j`) keep project layouts available. Set
+`dl-project-use-otpp` to `t` and re-evaluate `dl-project.el` to re-enable OTPP
+and its automatic layout saving (IMP-035). Project-x restore also handles
+saved Dired paths that end in a slash.
+
 ## 2026-12-23 — Journal timeblocks
 
 `C-c n t` / `SPC n t` (`my/timeblock-add`) captures a block under today's

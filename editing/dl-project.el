@@ -15,6 +15,10 @@
    '(".project" ".projectile" "flake.nix" "package.json" "go.mod" "Cargo.toml"))
   (project-mode-line t))           ; show project name in modeline
 
+(defvar dl-project-use-otpp nil
+  "Whether to use OTPP project tabs and automatically save their layouts.
+Set this to t and re-evaluate this file to restore the previous behaviour.")
+
 
 ;; `otpp-override-mode' runs project commands in the *tab's* project, so
 ;; `project-find-file' ignores the project the current buffer is in.
@@ -35,11 +39,12 @@ rebinding of `otpp-override-mode'."
 ;; project-x keeps a layout (window state + open files) per project root.
 ;; When to save is ours: its interval timer saved whichever project was
 ;; current, so at startup the fresh layout overwrote the saved one.
-;; Instead, save each otpp tab's project as the tab is left, and the
-;; current one at exit — but never over a layout saved by an earlier
-;; session that this one has not restored.
+;; With OTPP enabled, save each project tab as it is left, and the current
+;; one at exit — but never over a layout saved by an earlier session that
+;; this one has not restored. Manual tabs use explicit project-x saves.
 
 (declare-function project-x--project-root-key "project-x")
+(declare-function project-x--session-entry "project-x")
 (declare-function project-x--session-has-window-state-p "project-x")
 (declare-function project-x-window-state-save "project-x")
 (declare-function project-x-try-local "project-x")
@@ -54,7 +59,11 @@ rebinding of `otpp-override-mode'."
               :test #'equal))
 
 (defun dl-project--note-restore (restore dir)
-  "Call RESTORE on DIR; when it restores a layout, own it."
+  "Call RESTORE on DIR; when it restores a layout, own it.
+Normalize saved Dired paths so project-x can derive their buffer names."
+  (when-let* ((entry (project-x--session-entry dir))
+              (files (alist-get 'files entry)))
+    (setf (alist-get 'files entry) (mapcar #'directory-file-name files)))
   (when (funcall restore dir)
     (dl-project--own-layout dir)
     t))
@@ -75,19 +84,25 @@ rebinding of `otpp-override-mode'."
     (dl-project--save-layout root)))
 
 (defun dl-project--setup-project-x ()
-  "Save layouts per tab instead of on project-x's timer.
+  "Configure project-x for manual or OTPP tabs.
 Drop its project detector: `project-vc-extra-root-markers' finds the
 same roots, so one place defines them."
   (remove-hook 'project-find-functions #'project-x-try-local)
   (advice-add 'project-x--window-state-restore :around #'dl-project--note-restore)
-  (advice-add 'tab-bar-select-tab :before #'dl-project--save-tab-layout)
-  (advice-add 'tab-bar-new-tab-to :before #'dl-project--save-tab-layout)
-  (add-hook 'kill-emacs-hook #'dl-project--save-tab-layout -10))
+  (if dl-project-use-otpp
+      (progn
+        (advice-add 'tab-bar-select-tab :before #'dl-project--save-tab-layout)
+        (advice-add 'tab-bar-new-tab-to :before #'dl-project--save-tab-layout)
+        (add-hook 'kill-emacs-hook #'dl-project--save-tab-layout -10))
+    (advice-remove 'tab-bar-select-tab #'dl-project--save-tab-layout)
+    (advice-remove 'tab-bar-new-tab-to #'dl-project--save-tab-layout)
+    (remove-hook 'kill-emacs-hook #'dl-project--save-tab-layout)))
 
 (use-package project-x
   :ensure nil
   :vc (:url "https://github.com/vmargb/project-x.git")
   :after project
+  :custom (project-x-save-interval nil)
   :config
   (project-x-mode 1)
   (dl-project--setup-project-x))
@@ -96,15 +111,9 @@ same roots, so one place defines them."
   :ensure nil
   :vc (:url "https://github.com/abougouffa/one-tab-per-project.git")
   :after project
-  :custom
-  ;; `find-file' on another project's file switches to (or opens) its tab.
-  ;; (otpp-find-file-integration t)
   :config
-  ;; Enable `otpp-mode` globally
-  (otpp-mode 1)
-  ;; If you want to advice the commands in `otpp-override-commands`
-  ;; to be run in the current's tab (so, current project's) root directory
-  (otpp-override-mode 1))
+  (otpp-mode (if dl-project-use-otpp 1 -1))
+  (otpp-override-mode (if dl-project-use-otpp 1 -1)))
 
 (provide 'dl-project)
 ;;; dl-project.el ends here

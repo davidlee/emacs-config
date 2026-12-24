@@ -29,7 +29,8 @@
 
 ;; desktop/
 (require 'dl-sleipnir-doctor)
-(require 'dl-umbriel)
+;;(require 'dl-umbriel)
+(require 'orrery nil t)
 (require 'dl-emskin)
 (require 'dl-foxmacs)
 

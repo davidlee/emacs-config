@@ -3,6 +3,7 @@
 ;; Run: `just check' (dl-test scans test/), or M-x ert RET dl-project RET.
 
 (require 'ert)
+(require 'dired)
 (require 'dl-project)
 
 (defmacro dl-project-test--with-marker-dir (sub &rest body)
@@ -146,6 +147,22 @@ Otherwise visiting the project without restoring would overwrite it."
      root (cons '(earlier . t) (project-x--session-entry root)))
     (dl-project--save-layout root)
     (should-not (dl-project-test--earlier-layout-p root))))
+
+(ert-deftest dl-project/restores-layout-with-dired ()
+  "Project-x can restore a layout whose saved Dired path ends in a slash."
+  (dl-project-test--with-layouts root
+    ;; Exercise Dired itself without unrelated UI packages' mode hooks.
+    (let* ((dired-mode-hook nil)
+           (buffer (dired-noselect root)))
+      (unwind-protect
+          (save-window-excursion
+            (switch-to-buffer buffer)
+            (project-x--set-session-entry
+             root `((files . (,root)) (windows . ,(window-state-get nil t))))
+            (switch-to-buffer (get-buffer-create "*scratch*"))
+            (should (project-x--window-state-restore root))
+            (should (eq (window-buffer (selected-window)) buffer)))
+        (kill-buffer buffer)))))
 
 (provide 'dl-project-test)
 ;;; dl-project-test.el ends here
